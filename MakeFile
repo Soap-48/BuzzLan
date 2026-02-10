@@ -1,0 +1,16 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -pthread
+TARGET = peer_announcer
+
+all: $(TARGET)
+
+$(TARGET): peer_announcer.cpp
+	$(CXX) $(CXXFLAGS) -o $(TARGET) peer_announcer.cpp
+
+clean:
+	rm -f $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: all clean run
